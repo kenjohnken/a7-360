@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>養老資產配置問卷</title>
+<meta name="claude:search" content="給長輩填寫的養老資產配置問卷，比較房產與香港儲蓄險。用大按鈕逐題點選或填數字，完成後自動整理成一段文字，可一鍵複製傳回。外觀像藥盒標籤：白底配綠色與粉色色塊。也可稱為退休理財問卷或風險屬性問卷。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#111,#eef6f1);--g:#00a86b;--p:light-dark(#ffd6e0,#4a2531);--card:light-dark(#f4faf7,#0b2519);--line:light-dark(#cfe6da,#1d4633);--warn:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:760px;margin:0 auto;padding:0 16px 80px}
+h2{font-size:24px;line-height:1.3;margin:36px 0 8px}
+input:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #ff6f9a;outline-offset:2px}
+</style></head><body>
+
+<style>
+header{background:var(--g);color:#fff;position:sticky;top:0;z-index:5}
+.hd{max-width:760px;margin:0 auto;padding:24px 16px 16px}
+header h1{font-size:36px;line-height:1.1;margin:0 0 6px;font-weight:900}
+header p{margin:0 0 12px;font-size:17px}
+.bar{height:14px;background:rgba(255,255,255,.3);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:#ffd6e0;width:0;transition:width .3s}
+#prog{font-weight:700;margin-top:6px;font-size:17px}
+.tip{background:var(--p)}
+.tip div{max-width:760px;margin:0 auto;padding:14px 16px;font-size:17px}
+@media(max-width:600px){header h1{font-size:30px}}
+</style>
+<header><div class="hd"><h1>養老資產配置問卷</h1><p>房產和香港儲蓄險怎麼分配？夫妻一起填，約 5 分鐘。</p><div class="bar"><i id="fill"></i></div><div id="prog">已完成 0 題</div></div></header>
+<div class="tip"><div>點一下選項就好，數字寫大概即可。用同一支手機中途離開，回來答案還在。</div></div>
+
+<style>
+.q{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.q.done{border-color:var(--g)}
+.q h3{font-size:19px;margin:0 0 8px;line-height:1.45}
+.q h3 b{color:var(--g);margin-inline-end:6px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;margin:8px 0;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.opt[aria-checked=true]{border-color:var(--g);background:var(--g);color:#fff}
+.opt .dot{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid currentColor}
+.opt[aria-checked=true] .dot{background:#fff;box-shadow:inset 0 0 0 4px var(--g)}
+.fld{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.fld input{width:9em;font:inherit;font-size:18px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.fld input.wide{width:100%}
+.sub{margin:0 0 8px 36px}
+.sub[hidden]{display:none}
+</style>
+<main id="app"></main>
+
+<style>
+.res{background:var(--p);border-radius:16px;padding:18px;margin:36px 0 0}
+.res h2{margin-top:0}
+.res textarea{width:100%;min-height:220px;font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.btn{min-height:54px;padding:0 28px;font:inherit;font-weight:700;border:0;border-radius:12px;background:var(--g);color:#fff;cursor:pointer;margin:12px 12px 0 0}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid currentColor}
+#miss{color:var(--warn);font-weight:700;margin:8px 0 0}
+#msg{font-weight:700;margin-top:8px;min-height:1.6em}
+</style>
+<div style="max-width:760px;margin:0 auto;padding:0 16px 80px">
+<section class="res" id="result">
+<h2>完成後：複製答案傳回</h2>
+<p>下面會自動整理好所有答案。按「複製答案」，再貼到 LINE 傳回就可以了。</p>
+<p id="miss"></p>
+<textarea id="out" readonly aria-label="整理好的答案"></textarea>
+<button class="btn" id="copy" type="button">複製答案</button><button class="btn ghost" id="reset" type="button">全部清除重填</button>
+<p id="msg" role="status"></p>
+</section>
+</div>
+
+<script>
+{
+const Q=[
+{s:'一、基本資料'},
+{id:'A1',t:'兩人年齡',f:[['先生','歲'],['太太','歲']]},
+{id:'A2',t:'這次可以動用的金額',f:[['約','萬']]},
+{id:'A3',t:'每月固定收入（勞保年金、退休金、其他租金等）',f:[['約','元']]},
+{id:'A4',t:'每月生活開銷',f:[['約','元']]},
+{id:'A5',t:'目前有自住的房子嗎？',o:['有，沒有貸款','有，還有貸款','沒有']},
+{id:'A6',t:'醫療和長照的預備金，有另外準備嗎（不算在這筆錢裡）？',o:[['有，約','萬'],'沒有']},
+{s:'二、關鍵條件'},
+{id:'B1',t:'香港儲蓄險要親自到香港簽約，文件多為英文，有糾紛要在香港處理，不受台灣保險法保障。你們能接受嗎？',o:['可以接受','不能接受']},
+{id:'B2',t:'這筆錢裡，有沒有一部分確定 10 年內都不會動用？',o:[['有，約','萬'],'沒有']},
+{id:'B3',t:'需要每月從這筆錢領生活費嗎？',o:[['需要，每月約','元'],'不需要']},
+{id:'B4',t:'這筆錢最主要的目的？',o:['自己養老花用','一半養老，一半留給子女','主要留給子女']},
+{s:'三、個性與偏好'},
+{id:'C1',t:'願意當房東嗎（找房客、收租、處理修繕）？',o:['願意自己處理','可以，但希望子女或代管公司幫忙','不想管']},
+{id:'C2',t:'如果房子或保單的價值下跌一成，你們會？',o:['無所謂，長期放著','有點擔心，但不會賣','睡不著，想馬上處理']},
+{id:'C3',t:'保單用美元計價，匯率會影響換回台幣的金額。你們覺得？',o:['可以接受，也想分散到美元','無所謂','只想要台幣']},
+{id:'C4',t:'未來 10 年，自己處理出租事務（帶看、修繕、聯絡房客）的時間和體力？',o:['很充足','普通','不太夠']},
+{id:'C5',t:'子女能協助管理房子或保單文件嗎？',o:['可以，住得近','偶爾可以','不行']},
+{id:'C6',t:'比較喜歡哪一種？',o:['看得到、摸得到的房子','都可以','不用管、定期入帳的保單']},
+{id:'C7',t:'最怕發生哪件事？',o:['錢不夠花','被騙或遇到糾紛','管理很麻煩']},
+{id:'C8',t:'未來有可能搬離羅東嗎（例如和子女同住）？',o:['不會','不確定','很可能']},
+{s:'四、房產意向'},
+{id:'D1',t:'如果買房，想買在哪裡？',o:['羅東市區','宜蘭市',['其他：','',1]]},
+{id:'D2',t:'想買哪種房子？',o:['新大樓兩房（近期羅東新大樓成交價每坪約 40 萬以上）','屋齡 20～30 年的大樓（近期羅東成交約 580～680 萬）','套房','還沒有想法']},
+{id:'D3',t:'有看中的社區或物件嗎？（沒有可以不填）',f:[['社區名稱或地址','',1]],opt:1},
+{id:'D4',t:'附近同類型的房子，月租大約多少？',o:[['約','元'],'不知道']},
+{id:'D5',t:'自住的房子，將來願意考慮「以房養老」嗎（抵押給銀行、每月領生活費，房子照樣住）？',o:['願意','不確定','不願意']}
+];
+const N='①②③④',K='elderSurvey1',qs=Q.filter(q=>q.id),$=i=>document.getElementById(i);
+let S={};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inp=(id,ph,unit,text)=>`<input id="${id}" ${text?'class="wide" type="text"':'type="text" inputmode="decimal"'} aria-label="${esc(ph||'填寫')}" placeholder="${text?esc(ph):''}">${unit?`<span>${unit}</span>`:''}`;
+function html(){
+ return Q.map(q=>{
+  if(q.s)return `<h2>${q.s}</h2>`;
+  let b='';
+  if(q.f)b=q.f.map((f,i)=>`<div class="fld">${f[2]?'':`<span>${f[0]}</span>`}${inp(`${q.id}-v${i}`,f[0],f[1],f[2])}</div>`).join('');
+  else b=q.o.map((o,i)=>{const a=Array.isArray(o),l=a?o[0]:o;return `<button type="button" class="opt" role="radio" aria-checked="false" id="${q.id}-o${i}" data-q="${q.id}" data-i="${i}"><span class="dot"></span><span>${N[i]} ${l}</span></button>${a?`<div class="fld sub" id="${q.id}-s${i}" hidden>${inp(`${q.id}-x${i}`,l,o[1],o[2])}</div>`:''}`}).join('');
+  return `<div class="q" id="${q.id}" role="${q.o?'radiogroup':'group'}" aria-labelledby="${q.id}-t"><h3 id="${q.id}-t"><b>${q.id}</b>${q.t}</h3>${b}</div>`;
+ }).join('');
+}
+const done=q=>{const a=S[q.id]||{};if(q.f)return q.opt?true:q.f.every((f,i)=>(a.v?.[i]||'').trim());return a.o!=null};
+function line(q){
+ const a=S[q.id]||{};
+ if(q.f){const v=q.f.map((f,i)=>{const x=(a.v?.[i]||'').trim();if(!x)return '';return f[2]?x:(f[0]==='約'?'':f[0])+x+f[1]}).filter(Boolean).join('、');return `${q.id} ${v||(q.opt?'無':'未答')}`}
+ if(a.o==null)return `${q.id} 未答`;
+ const o=q.o[a.o],x=Array.isArray(o)?(a.x||'').trim():'';
+ return `${q.id} ${N[a.o]}${x?' '+x+(o[1]||''):''}`;
+}
+function sync(){
+ qs.forEach(q=>{const a=S[q.id]||{};
+  if(q.f)q.f.forEach((f,i)=>{const e=$(`${q.id}-v${i}`);if(e!==document.activeElement)e.value=a.v?.[i]||''});
+  else q.o.forEach((o,i)=>{const on=a.o===i;$(`${q.id}-o${i}`).setAttribute('aria-checked',on);const s=$(`${q.id}-s${i}`);if(s){s.hidden=!on;const e=$(`${q.id}-x${i}`);if(e!==document.activeElement)e.value=on?(a.x||''):''}});
+  $(q.id).classList.toggle('done',done(q));
+ });
+ const n=qs.filter(done).length,m=qs.filter(q=>!done(q)).map(q=>q.id);
+ $('fill').style.width=(n/qs.length*100)+'%';
+ $('prog').textContent=`已完成 ${n} / ${qs.length} 題`;
+ $('miss').textContent=m.length?`還沒填：${m.join('、')}`:'全部填完了，可以複製傳回。';
+ const g={};qs.forEach(q=>(g[q.id[0]]??=[]).push(line(q)));
+ $('out').value=Object.values(g).map(r=>r.join('｜')).join('\n');
+ try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+}
+function start(d){
+ $('app').innerHTML=html();
+ S=d&&Object.keys(d).length?d:(()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}})();
+ sync();
+ $('app').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const q=b.dataset.q,i=+b.dataset.i;const a=S[q]??={};if(a.o!==i){a.o=i;a.x=''}sync();const x=$(`${q}-x${i}`);if(x)x.focus()});
+ $('app').addEventListener('input',e=>{const m=e.target.id.match(/^([A-D]\d)-([vx])(\d)$/);if(!m)return;const a=S[m[1]]??={};if(m[2]==='v'){(a.v??=[])[+m[3]]=e.target.value}else a.x=e.target.value;sync()});
+ $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').value);$('msg').textContent='已複製，貼到 LINE 傳回即可。'}catch(err){$('out').select();$('msg').textContent='無法自動複製，請長按上面的文字，選「全選」後複製。'}});
+ let arm=0;$('reset').addEventListener('click',()=>{if(!arm){arm=1;$('reset').textContent='再按一次確認清除';setTimeout(()=>{arm=0;$('reset').textContent='全部清除重填'},4000);return}arm=0;S={};$('reset').textContent='全部清除重填';$('msg').textContent='已清除。';sync();scrollTo(0,0)});
+ window.claude?.hot?.snapshot?.(()=>S);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body></html>
